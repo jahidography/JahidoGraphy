@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { ExternalLink, Film, X } from 'lucide-react'
-import type { ProjectItem } from '../data/projects'
+import { getYouTubeId, type ProjectItem } from '../data/projects'
 
 type ProjectModalProps = {
   project: ProjectItem | null
@@ -54,31 +54,48 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
         {/* Video / Media Stage */}
         <div className="aspect-video w-full bg-[#060E1A]">
-          {project.videoUrl ? (
-            <video
-              src={project.videoUrl}
-              poster={project.thumbnailUrl}
-              controls
-              playsInline
-              preload="metadata"
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center border-b border-[#8ECDF5]/15 p-8 text-center">
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#58B8F5]/40 bg-[#174A8B]/40 text-[#8ECDF5]">
-                <Film className="h-6 w-6" />
+          {(() => {
+            const ytId = getYouTubeId(project.youtubeUrl)
+            if (ytId) {
+              return (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${ytId}?rel=0`}
+                  title={project.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              )
+            }
+            if (project.videoUrl) {
+              return (
+                <video
+                  src={project.videoUrl}
+                  poster={project.thumbnailUrl}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full object-cover"
+                />
+              )
+            }
+            return (
+              <div className="flex h-full w-full flex-col items-center justify-center border-b border-[#8ECDF5]/15 p-8 text-center">
+                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#58B8F5]/40 bg-[#174A8B]/40 text-[#8ECDF5]">
+                  <Film className="h-6 w-6" />
+                </div>
+                <p className="font-display text-lg font-semibold text-[#F5F7FA]">
+                  Video Preview Placeholder
+                </p>
+                <p className="mt-2 max-w-md text-sm text-[#8ECDF5]/80">
+                  Add <code className="rounded bg-[#174A8B]/40 px-1.5 py-0.5">youtubeUrl</code> or{' '}
+                  <code className="rounded bg-[#174A8B]/40 px-1.5 py-0.5">videoUrl</code> in{' '}
+                  <code className="rounded bg-[#174A8B]/40 px-1.5 py-0.5">src/data/projects.ts</code>{' '}
+                  to enable click-to-play playback here.
+                </p>
               </div>
-              <p className="font-display text-lg font-semibold text-[#F5F7FA]">
-                Video Preview Placeholder
-              </p>
-              <p className="mt-2 max-w-md text-sm text-[#8ECDF5]/80">
-                Add <code className="rounded bg-[#174A8B]/40 px-1.5 py-0.5">videoUrl</code> and{' '}
-                <code className="rounded bg-[#174A8B]/40 px-1.5 py-0.5">thumbnailUrl</code> in{' '}
-                <code className="rounded bg-[#174A8B]/40 px-1.5 py-0.5">src/data/projects.ts</code>{' '}
-                to enable click-to-play playback here.
-              </p>
-            </div>
-          )}
+            )
+          })()}
         </div>
 
         {/* Project Details */}

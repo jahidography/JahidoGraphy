@@ -30,99 +30,108 @@ export type ProjectItem = {
   paletteAccent: string
   thumbnailUrl?: string
   videoUrl?: string
+  youtubeUrl?: string
   externalUrl?: string
   isPlaceholder: boolean
 }
 
+export function getYouTubeId(url?: string): string | null {
+  if (!url) return null
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+  )
+  return match ? match[1] : null
+}
+
+export function getProjectThumbnail(project: ProjectItem): string | undefined {
+  if (project.thumbnailUrl) return project.thumbnailUrl
+  const ytId = getYouTubeId(project.youtubeUrl)
+  return ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : undefined
+}
+
 /**
- * Replace these placeholder entries with Jahid Hassan's real projects.
- * Add real `thumbnailUrl` (WebP/AVIF/JPG) and `videoUrl` (MP4/WebM or YouTube/Vimeo embed)
- * when ready. No fabricated client names, views, or awards are used here.
+ * Selected projects edited by Jahid Hassan.
+ * Add more entries here or update categories/notes anytime.
  */
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'proj-01',
-    slug: 'quiet-hours-dhaka',
-    title: 'Sample Slot 01 — Cinematic Visual Essay',
+    id: 'qpf-01',
+    slug: 'gas-station-fishing-lures',
+    title: 'We Bought Fishing Lures From a Gas Station! 🎣⛽',
     category: 'Cinematic',
-    year: 'Placeholder',
-    duration: '02:45',
-    role: 'Visual Storytelling · Editing · Color Grading · Sound Design',
+    year: 'YouTube',
+    duration: 'Quack Pack Fishing',
+    role: 'Cinematic Storytelling · Video Editing · Pacing & Sound Design',
     summary:
-      'Placeholder for a flagship cinematic edit exploring atmosphere, rhythm, and visual pacing without relying on heavy narration.',
+      'Cinematic storytelling edit for Quack Pack Fishing, shaping an unexpected gas-station lure challenge into a cohesive outdoor narrative.',
     storyNote:
-      'Replace this entry in src/data/projects.ts with your real title, thumbnail, and video file or embed link.',
-    tools: ['Editing', 'Color Grading', 'Sound Design'],
+      'Focused on narrative build-up, comedic timing, atmospheric sound design, and visual momentum.',
+    tools: ['Storytelling', 'Editing', 'Sound Design'],
     aspect: 'wide',
     paletteAccent: '#174A8B',
-    isPlaceholder: true,
+    thumbnailUrl: 'https://i.ytimg.com/vi/lQXAJeo-T_o/hqdefault.jpg',
+    youtubeUrl: 'https://youtu.be/lQXAJeo-T_o',
+    externalUrl: 'https://youtu.be/lQXAJeo-T_o',
+    isPlaceholder: false,
   },
   {
-    id: 'proj-02',
-    slug: 'human-perspective-doc',
-    title: 'Sample Slot 02 — Documentary Short',
-    category: 'Documentary & Storytelling',
-    year: 'Placeholder',
-    duration: '06:18',
-    role: 'Story Structure · Offline & Online Edit · Sound Mix',
+    id: 'qpf-02',
+    slug: 'bass-pro-vs-academy-sports',
+    title: 'Bass Pro Shops vs Academy Sports Budget Fishing Challenge',
+    category: 'Cinematic',
+    year: 'YouTube',
+    duration: 'Quack Pack Fishing',
+    role: 'Cinematic Storytelling · Video Editing · Rhythm & Color',
     summary:
-      'Placeholder for a documentary-style piece centered on real voices, quiet observations, and emotional continuity.',
+      'A head-to-head budget fishing challenge edited for Quack Pack Fishing with clear visual storytelling and energetic pacing.',
     storyNote:
-      'Built to showcase narrative pacing, interview assembly, and subtle ambient soundscapes.',
-    tools: ['Storytelling', 'Editing', 'Audio Mixing'],
+      'Structured the comparison arc cleanly from gear selection to on-the-water payoff.',
+    tools: ['Storytelling', 'Editing', 'Color Grading'],
     aspect: 'tall',
     paletteAccent: '#0B1728',
-    isPlaceholder: true,
+    thumbnailUrl: 'https://i.ytimg.com/vi/467_fRDz0VQ/hqdefault.jpg',
+    youtubeUrl: 'https://youtu.be/467_fRDz0VQ',
+    externalUrl: 'https://youtu.be/467_fRDz0VQ',
+    isPlaceholder: false,
   },
   {
-    id: 'proj-03',
-    slug: 'monsoon-road-journal',
-    title: 'Sample Slot 03 — Travel & Visual Journal',
-    category: 'Travel & Vlogs',
-    year: 'Placeholder',
-    duration: '04:10',
-    role: 'Direction · Editing · Color & Rhythm',
+    id: 'qpf-03',
+    slug: 'disney-world-giant-bass',
+    title: 'We Fished Disney World for GIANT Bass!',
+    category: 'Cinematic',
+    year: 'YouTube',
+    duration: 'Quack Pack Fishing',
+    role: 'Cinematic Storytelling · Video Editing · Sound & Music',
     summary:
-      'Placeholder for a travel film or personal vlog balancing spontaneous moments with intentional visual transitions.',
+      'Adventure-driven fishing story for Quack Pack Fishing, blending travel atmosphere with high-energy catch moments.',
     storyNote:
-      'Designed for natural pacing, handheld texture, and atmospheric music cues.',
-    tools: ['Visual Pacing', 'Color Grading', 'Sound Design'],
+      'Balanced location immersion, music cues, and tight cutaways to keep viewers engaged.',
+    tools: ['Storytelling', 'Editing', 'Sound Design'],
     aspect: 'standard',
     paletteAccent: '#58B8F5',
-    isPlaceholder: true,
+    thumbnailUrl: 'https://i.ytimg.com/vi/cDX3usWap7Q/hqdefault.jpg',
+    youtubeUrl: 'https://youtu.be/cDX3usWap7Q',
+    externalUrl: 'https://youtu.be/cDX3usWap7Q',
+    isPlaceholder: false,
   },
   {
-    id: 'proj-04',
-    slug: 'short-form-retention-cut',
-    title: 'Sample Slot 04 — Short-Form / Reels Edit',
-    category: 'Social Media',
-    year: 'Placeholder',
-    duration: '00:54',
-    role: 'Hook Design · Motion Graphics · Sound Effects',
+    id: 'qpf-04',
+    slug: 'catch-a-fish-lizard-gets-bigger',
+    title: 'Every time I Catch a Fish, My Lizard Gets BIGGER!',
+    category: 'Cinematic',
+    year: 'YouTube',
+    duration: 'Quack Pack Fishing',
+    role: 'Cinematic Storytelling · Video Editing · Motion & Pacing',
     summary:
-      'Placeholder for a vertical Reel / YouTube Short crafted with clear visual hooks, clean typography, and tight pacing.',
+      'Concept-led fishing episode for Quack Pack Fishing, edited to escalate stakes and humor with every catch.',
     storyNote:
-      'Supports vertical or horizontal preview framing inside the project viewing modal.',
-    tools: ['Motion Graphics', 'Pacing', 'Sound Design'],
+      'Crafted clear visual progression and punchy transitions around the central challenge.',
+    tools: ['Editing', 'Motion Graphics', 'Sound Design'],
     aspect: 'standard',
     paletteAccent: '#174A8B',
-    isPlaceholder: true,
-  },
-  {
-    id: 'proj-05',
-    slug: 'brand-narrative-film',
-    title: 'Sample Slot 05 — Brand Story / VSL',
-    category: 'Brand & Commercial',
-    year: 'Placeholder',
-    duration: '01:50',
-    role: 'Creative Direction · Editing · Finishing',
-    summary:
-      'Placeholder for a brand film or video sales letter where clarity of message meets cinema-grade visual polish.',
-    storyNote:
-      'Add real client or brand collaboration details only when confirmed.',
-    tools: ['Creative Direction', 'Editing', 'Color'],
-    aspect: 'wide',
-    paletteAccent: '#0B1728',
-    isPlaceholder: true,
+    thumbnailUrl: 'https://i.ytimg.com/vi/2VcRjy4xbM4/hqdefault.jpg',
+    youtubeUrl: 'https://youtu.be/2VcRjy4xbM4',
+    externalUrl: 'https://youtu.be/2VcRjy4xbM4',
+    isPlaceholder: false,
   },
 ]

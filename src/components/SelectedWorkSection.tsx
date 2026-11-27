@@ -3,6 +3,7 @@ import { ArrowUpRight, Play } from 'lucide-react'
 import {
   PROJECTS,
   PROJECT_CATEGORIES,
+  getProjectThumbnail,
   type ProjectCategory,
   type ProjectItem,
 } from '../data/projects'
@@ -87,37 +88,50 @@ export const SelectedWorkSection: React.FC = () => {
                   className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B1728] text-left focus-visible:ring-2 focus-visible:ring-[#58B8F5]"
                   aria-label={`Open ${project.title}`}
                 >
-                  {project.thumbnailUrl ? (
-                    <img
-                      src={project.thumbnailUrl}
-                      alt={project.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div
-                      className="flex h-full w-full flex-col justify-between p-6 text-[#F5F7FA]"
-                      style={{
-                        background: `linear-gradient(135deg, #0B1728 0%, ${project.paletteAccent} 100%)`,
-                      }}
-                    >
-                      <div className="flex items-center justify-between text-xs font-medium tracking-wider text-[#8ECDF5] uppercase">
-                        <span>{project.category}</span>
-                        <span>{project.duration}</span>
+                  {(() => {
+                    const thumb = getProjectThumbnail(project)
+                    if (thumb) {
+                      return (
+                        <div className="relative h-full w-full">
+                          <img
+                            src={thumb}
+                            alt={project.title}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                          <div className="absolute inset-0 flex items-center justify-center bg-[#0B1728]/25 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                            <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#58B8F5] text-[#0B1728] shadow-lg">
+                              <Play className="h-6 w-6 fill-current" />
+                            </span>
+                          </div>
+                        </div>
+                      )
+                    }
+                    return (
+                      <div
+                        className="flex h-full w-full flex-col justify-between p-6 text-[#F5F7FA]"
+                        style={{
+                          background: `linear-gradient(135deg, #0B1728 0%, ${project.paletteAccent} 100%)`,
+                        }}
+                      >
+                        <div className="flex items-center justify-between text-xs font-medium tracking-wider text-[#8ECDF5] uppercase">
+                          <span>{project.category}</span>
+                          <span>{project.duration}</span>
+                        </div>
+                        <div className="my-auto flex items-center gap-3">
+                          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#8ECDF5]/40 bg-[#0B1728]/50 text-[#8ECDF5] transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#58B8F5] group-hover:text-[#0B1728]">
+                            <Play className="h-5 w-5 fill-current" />
+                          </span>
+                          <span className="text-xs tracking-wide text-[#F5F7FA]/75">
+                            Click to preview project
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-[#8ECDF5]/70">
+                          Placeholder frame · Ready for real thumbnail/video
+                        </div>
                       </div>
-                      <div className="my-auto flex items-center gap-3">
-                        <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#8ECDF5]/40 bg-[#0B1728]/50 text-[#8ECDF5] transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#58B8F5] group-hover:text-[#0B1728]">
-                          <Play className="h-5 w-5 fill-current" />
-                        </span>
-                        <span className="text-xs tracking-wide text-[#F5F7FA]/75">
-                          Click to preview project
-                        </span>
-                      </div>
-                      <div className="text-[11px] text-[#8ECDF5]/70">
-                        Placeholder frame · Ready for real thumbnail/video
-                      </div>
-                    </div>
-                  )}
+                    )
+                  })()}
                 </button>
 
                 {/* Card Copy */}
