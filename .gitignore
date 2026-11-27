@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Python backend
+backend/.venv/
+backend/__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# OS / Editor
+.DS_Store
+*.log

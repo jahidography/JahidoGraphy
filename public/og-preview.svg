@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B1728"/>
+  <circle cx="920" cy="315" r="220" stroke="#174A8B" stroke-width="2"/>
+  <circle cx="920" cy="315" r="150" stroke="#58B8F5" stroke-width="2.5" stroke-opacity="0.6"/>
+  <circle cx="920" cy="315" r="64" stroke="#8ECDF5" stroke-width="2"/>
+  <path d="M920 165L955 262M1050 240L972 302M1050 390L955 368M920 465L885 368M790 390L868 328M790 240L885 262" stroke="#58B8F5" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="96" y="255" fill="#8ECDF5" font-family="system-ui, sans-serif" font-size="22" letter-spacing="4">JAHID HASSAN · BANGLADESH</text>
+  <text x="96" y="335" fill="#F5F7FA" font-family="system-ui, sans-serif" font-size="76" font-weight="700">JahidoGraphy</text>
+  <text x="96" y="395" fill="#8ECDF5" font-family="system-ui, sans-serif" font-size="30">Stories, Told Through Visuals.</text>
+</svg>
